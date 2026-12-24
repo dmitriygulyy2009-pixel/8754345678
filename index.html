@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+body{margin:0;overflow:hidden;background:#000;color:#fff;font:600 15px sans-serif;touch-action:none;user-select:none}
+canvas{display:block}[hidden]{display:none!important}
+#menu{position:fixed;inset:0;overflow:auto;padding:16px 40px;background:linear-gradient(90deg,#20150cee,#20150c55),url(icon.png) center/cover;touch-action:pan-y}
+button,select,input{font:inherit;padding:9px 14px;margin:4px;border:0;border-radius:4px;background:#e8a33d;color:#20150c}
+#set,#list{background:#000c;padding:8px;max-width:420px}#set{position:fixed;right:8px;top:50px;z-index:3}
+#hud button{position:fixed;width:58px;height:58px;border-radius:50%;background:#0007;color:#fff;border:2px solid #fff8;padding:0}
+#info{position:fixed;left:12px;top:10px;text-shadow:0 1px 3px #000}#cross{position:fixed;left:50%;top:50%;translate:-50% -50%;font-size:24px}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+#pad{position:fixed;left:40px;bottom:40px;width:100px;height:100px;border:2px solid #fff6;border-radius:50%}
+</style>
+<div id=menu><h1>SandStrike 1.0</h1>
+<select id=map><option value=0>Пески<option value=1>Порт<option value=2>Мороз</select>
+<select id=diff><option value=0>Лёгкий<option value=1 selected>Средний<option value=2>Тяжёлый</select><br>
+<button data-m=train>Тренировка</button><button data-m=duel>Дуэль с ботом</button><button data-m=comp>Соревновательный 5×5</button><br>
+<button data-m=host>Создать комнату</button><input id=code placeholder="Код" size=6 inputmode=numeric><button data-m=join>Войти</button><br>
+<button id=case></button><button id=invb>Инвентарь</button><button id=setb>Настройки</button>
+<div id=msg></div><div id=list></div></div>
+<div id=hud hidden><div id=info></div><div id=cross>+</div><div id=pad></div>
+<button data-a=fire style="right:110px;bottom:70px;width:84px;height:84px">Огонь</button>
+<button data-a=jump style="right:30px;bottom:90px">Прыг</button>
+<button data-a=reload style="right:30px;bottom:165px">R</button>
+<button data-a=knife style="right:30px;top:60px">Нож</button>
+<button data-a=spin style="right:100px;top:60px">Крутить</button>
+<button data-a=g0 style="right:30%;bottom:8px">HE</button><button data-a=g1 style="right:39%;bottom:8px">Смок</button><button data-a=g2 style="right:48%;bottom:8px">Флеш</button><button data-a=g3 style="right:57%;bottom:8px">Молот</button>
+<button data-a=set style="right:100px;top:5px;height:44px">⚙</button><button data-a=exit style="right:30px;top:5px;height:44px">✕</button></div>
+<div id=set hidden>Чувствительность <input type=range id=sens min=1 max=20><br>Громкость <input type=range id=vol min=0 max=10><br>Угол обзора <input type=range id=fov min=60 max=100></div>
+<div id=flash></div>
+<script src=three.min.js></script><script src=peerjs.min.js></script><script src=game.js></script>

@@ -1,0 +1,16 @@
+buildscript{repositories{google();mavenCentral()};dependencies{classpath 'com.android.tools.build:gradle:8.5.2'}}
+apply plugin:'com.android.application'
+repositories{google();mavenCentral()}
+def g="$buildDir/gen"
+tasks.register('stage'){doLast{
+ copy{from '.';include 'index.html','game.js','three.min.js','peerjs.min.js','icon.png';into "$g/assets"}
+ copy{from '.';include 'icon.png';into "$g/res/drawable"}
+ copy{from '.';include 'MainActivity.java';into "$g/java"}
+}}
+preBuild.dependsOn 'stage'
+android{
+ namespace 'com.sandstrike.game'
+ compileSdk 34
+ defaultConfig{applicationId 'com.sandstrike.game';minSdk 24;targetSdk 34;versionCode 1;versionName '1.0'}
+ sourceSets{main{manifest.srcFile 'AndroidManifest.xml';java.srcDirs=["$g/java"];assets.srcDirs=["$g/assets"];res.srcDirs=["$g/res"]}}
+}
